@@ -18,6 +18,7 @@ ORIGINALTURTLES.ORG
 - [Chapter 6: Exits](#chapter-6-exits)
 - [Chapter 7: Tactics](#chapter-7-tactics)
 - [Chapter 8: Further Study](#chapter-8-further-study)
+- [Discrepancies and Open Questions](#discrepancies-and-open-questions)
 
 ---
 
@@ -730,3 +731,44 @@ There is a lot of good information on curve-fitting, over-optimization, trading 
 There are a lot of individuals who try to sell themselves and their advice as "expert." Don't blindly accept the advice of these self-proclaimed experts. The best advice comes from those who aren't selling it, and who make their money trading. There are many books and biographies that give insights into the habits of those who have been—or who are—successful traders.
 
 Learning how to become a good trader—or even an excellent trader—is possible, but it requires a lot of hard work and a healthy dose of skepticism. For those of us who have chosen this path, the journey never ends. Those who continue to be successful will never reach their destination, but will learn to find joy in the journey itself.
+
+---
+
+## Discrepancies and Open Questions
+
+*Editorial notes, not part of the original rules. Chapter references identify where each issue arises. The questions below describe choices that can change a backtest, not additional trading rules.*
+
+### Discrepancies in the Source
+
+- **Trading start date (Introduction, Ch. 3).** Training ended in December 1983, followed by trading in January and funding in February. That sequence implies February 1984, but Chapter 3 says February 1983.
+- **Drawdown thresholds (Ch. 3).** The text says to reduce trading size after each loss of 10% of the original account. On a one-million-dollar account, that puts the second reduction at a cumulative loss of 200,000 dollars. The example instead uses 10% of the reduced 800,000 dollars, triggering it at 180,000 dollars.
+- **Risk per Unit versus risk per position (Ch. 3, 5).** The stated 2% risk limit fits one Unit with a 2 N stop. In the four-Unit crude oil example, the common stop at 27.70 puts the entries at 28.30, 28.90, 29.50 and 30.10 at risk of losing 0.5, 1, 1.5 and 2 N respectively. That totals about **5% of sizing equity** from the entry prices, before costs or slippage. The text does not define whether a “trade” means one Unit or the whole position.
+- **Heating oil arithmetic (Ch. 3).** The displayed inputs give 10,000 / (0.0141 × 42,000) = 16.8862 approximately. The printed 16.88 is truncated, not rounded to the nearest hundredth. Both give 16 whole contracts.
+- **Mechanical rules versus discretion (Ch. 1–4, 7).** Chapter 1 says no decisions were left to trader judgment. Later chapters explicitly allow choices about markets, system allocation, annual account size, signal ranking and execution. Two traders could follow the document and still take different trades.
+
+### Position Sizing and Portfolio Risk
+
+- **Which N to use (Ch. 3–5).** N is calculated daily, but Unit sheets were issued on Mondays. The December 6 example uses December 4 data. The cutoff for the weekly sheet is unclear, as is whether additions and stops use the initial N or an updated value.
+- **Reproducing the heating oil data (Ch. 3).** The first row lacks the previous close and prior N history. The table also jumps from November 27 to December 2 without explaining the gap. The initial values cannot be independently reconstructed from the table alone.
+- **Small accounts (Ch. 3).** Contract counts are truncated. If one Unit works out to less than one contract, the text does not say whether to skip that market or accept more risk by trading one contract.
+- **Account adjustments (Ch. 3).** Annual sizing was subjective. The rules do not specify whether unrealized losses count toward reductions, when losses are measured, or whether several reductions are reversed in stages as equity recovers.
+- **Correlation groups (Ch. 3).** The examples do not assign every market to a group or explain how to count overlapping groups. The 6- and 10-Unit limits therefore cannot be applied consistently to the entire market list without additional definitions.
+- **Combining systems (Ch. 3, 4, 6).** A 50/50 allocation is allowed, but it is unclear how fractional allocations count toward shared Unit limits or how to track positions when both systems enter the same market and only one exits.
+
+### Entries, Stops and Exits
+
+- **System 1 breakout history (Ch. 4).** Skipped signals count, but the rules do not say how to handle the first signal, successive new highs or lows while a hypothetical trade is open, or a losing 10-day exit before a 2 N loss. Each affects whether the next breakout is taken.
+- **Failsafe entry (Ch. 4, 6).** The 55-day failsafe is described under System 1, suggesting a 10-day exit. The text does not explicitly confirm that exit or say how a failsafe trade affects the next 20-day signal.
+- **Exact trigger prices (Ch. 4, 6).** Entries require one tick beyond the prior channel, but the examples start at the quoted breakout price. It is unclear whether that price already includes the tick. The exit rules also do not explicitly distinguish touching the channel from trading one tick through it.
+- **Intraday event order (Ch. 4–6).** A market can trigger an entry, several additions and a stop on the same day. Daily open, high, low and close prices do not show which level was reached first. The rules give no convention for resolving this with daily data.
+- **Additions and gaps (Ch. 4, 5).** The examples show long positions only. Short additions and stop adjustments appear to be the mirror image, but this is not stated. Nor is it clear how many orders to fill at the open if a gap crosses several potential addition levels.
+- **Whipsaw re-entry (Ch. 5, 6).** A stopped Unit is re-entered at its original entry price. The rules do not say when that instruction expires, whether it survives a channel exit, or how to handle repeated crossings in one session.
+
+### Execution and Performance
+
+- **Stop triggers versus fills (Ch. 5, 7).** Chapter 5 requires an exit every time a stop is reached. Chapter 7 advises waiting for stabilization in fast markets. There is no measurable definition of stabilization or rule for an unfilled limit order. A stop price is therefore not a guaranteed execution price.
+- **Competing signals (Ch. 7).** Visual strength, distance from breakout in N and three-month price change in N can rank markets differently. No method or tie-breaker is prescribed when the remaining portfolio capacity cannot accommodate all signals.
+- **Futures rolls (Ch. 2, 7).** “A few weeks” and sufficient liquidity are not precise roll criteria. The text does not explain how to adjust breakout levels, N and stops for price differences between contracts or what to do if the next contract does not qualify before expiry.
+- **Trading costs and capital (Ch. 3, 7).** No numerical assumptions are supplied for commissions, spreads, slippage, margin requirements or interest on cash. These affect net returns and whether all permitted positions could actually be financed.
+- **Reported returns (Introduction, Ch. 7).** The reported 80% average annual compound return over four years does not identify which traders were included, how their returns were combined, or how fees and changes in notional capital were treated. Chapter 7 notes that many traders did not make money. The figure cannot be reproduced from the rules alone.
+- **Whipsaw profitability (Ch. 5).** The claim that Whipsaw stops improved profitability has no supporting comparison of markets, dates, trade counts or costs. More frequent re-entry makes the result particularly sensitive to execution costs.
