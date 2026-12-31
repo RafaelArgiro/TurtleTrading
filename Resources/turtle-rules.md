@@ -256,6 +256,12 @@ where:
 
 Since this formula requires a previous day's N value, you must start with a 20-day simple average of the True Range for the initial calculation.
 
+> **Figure 1 placeholder: How a gap affects True Range** `fig-true-range`
+>
+> **Description:** Plot the November 15 and 18 heating oil bars from the table below as high-low lines with close markers. Extend the November 15 close of 0.6701 across the chart. Beside November 18, draw separate brackets for the daily range (0.6750 to 0.6965) and True Range (0.6701 to 0.6965). Label the vertical axis in dollars per gallon.
+>
+> **Caption:** November 18 traded entirely above the previous close. The daily range was 0.0215, but True Range included the gap and reached 0.0264.
+
 ### Dollar Volatility Adjustment
 
 The first step in determining the position size was to determine the dollar volatility represented by the underlying market's price volatility (defined by its N).
@@ -318,6 +324,12 @@ $$\text{Unit Size} = \frac{0.01 \times \$1{,}000{,}000}{0.0141 \times 42{,}000} 
 
 Since it isn't possible to trade partial contracts, this would be truncated to an even **16 contracts**.
 
+> **Figure 2 placeholder: From volatility to contracts** `fig-unit-size`
+>
+> **Description:** Plot contracts per Unit against N for the one-million-dollar heating oil account. Show the unrounded calculation as a thin curve and the whole-contract count as a staircase. Mark N = 0.0141 and a hypothetical doubling to 0.0282. Label the dollar change for a 1 N move at both points.
+>
+> **Caption:** At N = 0.0141, one Unit contains 16 contracts. Doubling N reduces the Unit to 8 contracts. In both cases a 1 N move changes the position value by 9,475.20 dollars after rounding the contract count down.
+
 You might ask: "How often is it necessary to compute the values for N and the Unit Size?" The Turtles were provided with a Unit size sheet on Monday of each week that listed the N, and the Unit size in contracts for each of the futures that we traded.
 
 ### The Importance of Position Sizing
@@ -364,6 +376,12 @@ The Turtles were instructed to decrease the size of the notional account by 20% 
 
 There are other, perhaps better strategies for reducing or increasing equity as the account goes up or down. These are simply the rules that the Turtles used.
 
+> **Figure 3 placeholder: Reducing trading size during a drawdown** `fig-drawdown-sizing`
+>
+> **Description:** Plot a hypothetical declining account balance and the notional account size used for sizing against cumulative loss. Start both at one million dollars. Follow the worked example: step the sizing line down to 800,000 at a loss of 100,000 and to 640,000 at 180,000. Mark 200,000 separately as the alternative second threshold implied by the wording.
+>
+> **Caption:** In the worked example, a cumulative loss of 180,000 dollars leaves 820,000 in the account, but the trader sizes new positions as though the account held only 640,000.
+
 ---
 
 ## Chapter 4: Entries
@@ -385,6 +403,12 @@ A breakout is defined as the price exceeding the high or low of a particular num
 
 Turtles always traded at the breakout when it was exceeded during the day, and did not wait until the daily close or the open of the following day. In the case of opening gaps, the Turtles would enter positions on the open if a market opened through the price of the breakout.
 
+> **Figure 4 placeholder: Long and short breakout entries** `fig-breakout-entries`
+>
+> **Description:** Draw two hypothetical daily candlestick charts with the rolling high and low of the previous 20 completed sessions. Assume both signals qualify. On the left, mark a long entry one tick above the high followed by a close back inside the channel. On the right, mark a short entry at an opening gap below the low. Label the trigger and fill separately and show the position changing from flat to +1 or -1 Unit.
+>
+> **Caption:** The long entry occurs during the session even though the close is back inside the channel. The short entry fills at the opening price because the market opened below the trigger.
+
 #### System 1 Entry
 
 Turtles entered positions when the price exceeded by a single tick the high or low of the preceding 20 days. If the price exceeded the 20-day high, then the Turtles would buy one Unit to initiate a long position in the corresponding commodity. If the price dropped one tick below the low of the last 20-days, the Turtles would sell one Unit to initiate a short position.
@@ -396,6 +420,12 @@ System 1 breakout entry signals would be ignored if the last breakout would have
 However, in the event that a System 1 entry breakout was skipped because the previous trade had been a winner, an entry would be made at the 55-day breakout to avoid missing major moves. This 55-day breakout was considered the **Failsafe Breakout** point.
 
 At any given point, if you were out of the market, there would always be some price which would trigger a short entry and another different and higher price which would trigger a long entry. If the last breakout was a loser, then the entry signal would be closer to the current price (i.e. the 20 day breakout), than if it had been a winner, in which case the entry signal would likely be farther away, at the 55 day breakout.
+
+> **Figure 5 placeholder: The System 1 skip rule and failsafe** `fig-system1-failsafe`
+>
+> **Description:** Show a hypothetical winning long breakout and its profitable 10-day exit, followed by a fresh rally. Plot the prior 20-day and 55-day highs and the prior 10-day low. Use a hollow marker for the skipped 20-day signal and a filled marker for the subsequent 55-day entry. Align a position strip below the chart, omitting additions to isolate the entry rule.
+>
+> **Caption:** The previous breakout was profitable, so System 1 stays flat at the next 20-day high. The 55-day failsafe allows the trader to enter if the rally continues.
 
 #### System 2 Entry
 
@@ -430,6 +460,12 @@ N = 1.20, 55 day breakout = 28.30
 | Second Unit | 28.30 + ½ × 1.20 = 28.90 |
 | Third Unit | 28.90 + ½ × 1.20 = 29.50 |
 | Fourth Unit | 29.50 + ½ × 1.20 = 30.10 |
+
+> **Figure 6 placeholder: Building a four-Unit position** `fig-adding-units`
+>
+> **Description:** Draw an illustrative crude oil price path through the four fills above. Mark each fill and bracket the 0.60 price intervals. Below the price chart, plot Units held as a staircase from 0 to 4 on the same time axis. Continue the price past 30.70 to show that the position stops growing.
+>
+> **Caption:** With N = 1.20, each additional Unit is bought 0.60 above the preceding fill. The position reaches four Units at 30.10 and stays at four even if the price rises further.
 
 ### Consistency
 
@@ -503,6 +539,12 @@ After the fourth Unit:
 | Third Unit | 29.50 | 27.70 |
 | Fourth Unit | 30.10 | 27.70 |
 
+> **Figure 7 placeholder: Stop distance and total position risk** `fig-standard-stops`
+>
+> **Description:** Reuse Figure 6's fills. Draw the active stop as a step line at 25.90, 26.50, 27.10 and 27.70. Mark the initial 2 N distance of 2.40. Add a hypothetical reversal to 27.70 and mark the sale of all four Units. Below, stack the losses from each entry to the active stop after each fill, in percent of sizing equity, assuming exactly 1% per N per Unit and no costs.
+>
+> **Caption:** Each addition raises the earlier stops by 0.60. If all four Units exit at 27.70, their losses from entry are 0.5%, 1%, 1.5% and 2% of sizing equity, or 5% in total.
+
 Case where the fourth unit was added at a higher price because the market opened gapping up to 30.80:
 
 | Unit | Entry Price | Stop |
@@ -511,6 +553,12 @@ Case where the fourth unit was added at a higher price because the market opened
 | Second Unit | 28.90 | 27.70 |
 | Third Unit | 29.50 | 27.70 |
 | Fourth Unit | 30.80 | 28.40 |
+
+> **Figure 8 placeholder: Different stops after an opening gap** `fig-gap-stops`
+>
+> **Description:** Contrast the fourth fill in Figure 7 with an illustrative gap from below 30.10 to an open of 30.80. Leave a visible break between sessions. Mark the intended addition at 30.10, the actual fill at 30.80 and both resulting stops. Show a gradual reversal through 28.40 and then 27.70, with Units held stepping from 4 to 3 to 0. Assume no channel exit intervenes.
+>
+> **Caption:** The fourth Unit has a stop 2 N below its actual fill, at 28.40. The earlier stops rise by only half an N to 27.70, so the newest Unit exits first on this reversal.
 
 ### Alternate Stop Strategy – The Whipsaw
 
@@ -552,6 +600,12 @@ After the fourth Unit:
 | Third Unit | 29.50 | 28.90 |
 | Fourth Unit | 30.10 | 29.50 |
 
+> **Figure 9 placeholder: Standard and Whipsaw stops on the same trade** `fig-whipsaw`
+>
+> **Description:** Use two aligned panels with the same hypothetical crude oil path. Enter one Unit at 28.30, fall to 27.50 and recover to 28.30 without reaching an addition or channel exit. Mark the standard stop at 25.90 and the Whipsaw stop at 27.70. Show each position below its panel and distinguish the Whipsaw exit from the re-entry.
+>
+> **Caption:** The standard position stays open. The Whipsaw position closes after a 0.60 decline and reopens at 28.30. The recovery restores the position but does not recover the realized loss.
+
 ### Benefits of the Turtle System Stops
 
 Since the Turtle's stops were based on N, they adjusted to the volatility of the markets. More volatile markets would have wider stops, but they would also have fewer contracts per Unit. This equalized the risk across all entries and resulted in better diversification and a more robust risk management.
@@ -584,6 +638,12 @@ The proper exit for winning positions is one of the most important aspects of tr
 All the Units in the position would be exited if the price went against the position for a 10 day breakout (System 1) or a 20 day breakout (System 2).
 
 As with entries, the Turtles did not typically place exit stop orders, but instead watched the price during the day, and started to phone in exit orders as soon as the price traded through the exit breakout price.
+
+> **Figure 10 placeholder: Comparing 10-day and 20-day exits** `fig-channel-exits`
+>
+> **Description:** Plot a hypothetical rally and reversal with both systems entering at the same 55-day breakout after a System 1 skip. Assume the failsafe uses the System 1 exit. Overlay the lows of the preceding 10 and 20 completed sessions. Mark the peak and each exit on separate dates, with both exits above entry. Add two aligned position strips showing all Units closing together within each system. Keep protective stops below both exits.
+>
+> **Caption:** On this reversal, the price breaks the 10-day low first. System 1 closes its entire position while System 2 remains long until the price breaks the 20-day low.
 
 ### These are Difficult Exits
 
@@ -650,6 +710,12 @@ As Turtles, we used various measures to determine strength and weakness:
 - Others would subtract the price 3 months ago from the current price and then divide by the current N to normalize across markets. The strongest markets had the highest values; the weakest markets the lowest.
 
 Any of these approaches work well. The important thing is to have long positions in the strongest markets and short positions in the weakest markets.
+
+> **Figure 11 placeholder: Choosing between simultaneous signals** `fig-signal-ranking`
+>
+> **Description:** Plot two hypothetical correlated markets over three months, each measured from its starting price in multiples of its own signal-day N. Mark simultaneous long breakouts at +4 N and +2 N. Show five existing long Units in the closely correlated group, leaving one slot under the six-Unit limit. Assume no other limit binds. Mark the selected and skipped signals.
+>
+> **Caption:** Using the three-month price change divided by N, the market up 4 N ranks ahead of the market up 2 N. Only the stronger market receives the remaining long Unit.
 
 ### Rolling Over Expiring Contracts
 
